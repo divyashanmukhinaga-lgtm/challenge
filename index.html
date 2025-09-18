@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Dashboard</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 25%;
+            text-align: center;
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 2em;
+            color: #333;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 1.2em;
+        }
+
+        .chart-container {
+            width: 60%;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart {
+            width: 100%;
+            height: 300px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #4CAF50;
+            color: white;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .card {
+                width: 45%;
+            }
+            .chart-container {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Healthcare Dashboard</h1>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Patients</h2>
+            <p>1234</p>
+        </div>
+        <div class="card">
+            <h2>Appointments</h2>
+            <p>567</p>
+        </div>
+        <div class="card">
+            <h2>Doctors</h2>
+            <p>120</p>
+        </div>
+        <div class="card">
+            <h2>Available Beds</h2>
+            <p>45</p>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <h2>Patient Visit Trends (Last 6 Months)</h2>
+        <canvas id="visitChart" class="chart"></canvas>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Healthcare Inc. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Chart.js Data and Configuration
+        const ctx = document.getElementById('visitChart').getContext('2d');
+        const visitChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Visits',
+                    data: [120, 200, 180, 220, 150, 210],
+                    borderColor: '#4CAF50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.2)',
+                    fill: true,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
